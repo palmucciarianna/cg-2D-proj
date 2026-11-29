@@ -1,0 +1,61 @@
+name: Deploy Astro-Miner 2D (v1 & v2) to GitHub Pages
+
+on:
+  push:
+    branches: ["v2"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Emscripten SDK
+        uses: mymindstorm/setup-emsdk@v14
+        with:
+          version: 3.1.64
+
+      - name: Build v2 (WebAssembly / WebGL 2.0)
+        run: |
+          emcmake cmake -B build-v2 -S proj-2D -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-v2 -j
+          mkdir -p site/v2
+          cp build-v2/Interactive2DWorld.html site/v2/index.html
+          cp build-v2/Interactive2DWorld.js build-v2/Interactive2DWorld.wasm build-v2/Interactive2DWorld.data site/v2/
+
+      - name: Build v1 (WebAssembly / WebGL 2.0)
+        run: |
+          emcmake cmake -B build-v1 -S docs/v1_web -DCMAKE_BUILD_TYPE=Release
+          cmake --build build-v1 -j
+          mkdir -p site/v1
+          cp build-v1/Interactive2DWorldV1.html site/v1/index.html
+          cp build-v1/Interactive2DWorldV1.js build-v1/Interactive2DWorldV1.wasm build-v1/Interactive2DWorldV1.data site/v1/
+
+      - name: Copy landing page
+        run: cp docs/index.html site/index.html
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

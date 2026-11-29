@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Astro-Miner 2D: Cosmic Coin Rush — Web Arcade</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #121b36 0%, #070912 70%);
+      color: #e2e8f0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    h1 {
+      font-size: 2.1rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #4ef0d0;
+      text-shadow: 0 0 18px rgba(78, 240, 208, 0.35);
+      text-align: center;
+      margin-bottom: 10px;
+    }
+    .subtitle {
+      color: #94a3b8;
+      font-size: 0.95rem;
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 22px;
+      width: 100%;
+      max-width: 720px;
+    }
+    .card {
+      background: rgba(17, 25, 48, 0.88);
+      border: 1px solid #26365c;
+      border-radius: 14px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #4ef0d0;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .badge-v2 { background: rgba(78, 240, 208, 0.16); color: #4ef0d0; }
+    .badge-v1 { background: rgba(96, 165, 250, 0.16); color: #60a5fa; }
+    .card h2 { font-size: 1.35rem; margin-bottom: 10px; color: #ffffff; }
+    .card p { font-size: 0.9rem; line-height: 1.5; color: #cbd5e1; margin-bottom: 22px; }
+    .btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 12px 18px;
+      border-radius: 10px;
+      transition: opacity 0.2s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-v2 { background: #4ef0d0; color: #061217; }
+    .btn-v1 { background: #3b82f6; color: #ffffff; }
+    footer {
+      margin-top: 34px;
+      font-size: 0.82rem;
+      color: #64748b;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h1>Astro-Miner 2D: Cosmic Coin Rush</h1>
+  <p class="subtitle">Computer Graphics (UniBo) — Arianna Palmucci &middot; WebGL 2.0 / WebAssembly</p>
+
+  <div class="cards">
+    <div class="card">
+      <div>
+        <span class="badge badge-v2">Branch v2 &middot; Completa</span>
+        <h2>Gioca v2 (Arcade Edition)</h2>
+        <p>Versione estesa con audio procedurale Web Audio, Boss &amp; scorte, Power-Up (Scudo, Spread Shot, Magnete), Buco Nero, Missili (Q), Bomba EMP (E), Fari (L), Livree (C) e Slow-Mo (T).</p>
+      </div>
+      <a class="btn btn-v2" href="./v2/">Avvia Astro-Miner v2</a>
+    </div>
+
+    <div class="card">
+      <div>
+        <span class="badge badge-v1">Branch main &middot; Esame</span>
+        <h2>Gioca v1 (Edizione Esame)</h2>
+        <p>Versione pulita dell'elaborato accademico: navicella gerarchica, ritratto ellittico UV, spline di Hermite C1, buffer sharing, sfondo procedurale e particelle fisiche.</p>
+      </div>
+      <a class="btn btn-v1" href="./v1/">Avvia Astro-Miner v1</a>
+    </div>
+  </div>
+
+  <footer>
+    Comandi base: Frecce / WASD per muoversi &middot; SPAZIO per sparare &middot; Mouse per HUD ImGui
+  </footer>
+</body>
+</html>

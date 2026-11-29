@@ -194,23 +194,61 @@ void GameWorld::update(float dt, GLFWwindow* window)
     // Calcolo del delta-time scalato per la modalità didattica Slow-Motion (0.1..2.0x):
     float simDt = dt * m_timeScale;
 
+    // Helper locale edge-triggered per intercettare la singola pressione di un tasto
+    auto keyJustPressed = [&](int key, bool& prevState) -> bool
+    {
+        bool curr = (glfwGetKey(window, key) == GLFW_PRESS);
+        bool triggered = curr && !prevState;
+        prevState = curr;
+        return triggered;
+    };
+
     // Gestione tasto Photo Mode (P):
     static bool lastKeyP = false;
-    bool currKeyP = (glfwGetKey(window, GLFW_KEY_P) == GLFW_PRESS);
-    if (currKeyP && !lastKeyP)
-    {
-        m_photoMode = !m_photoMode;
-    }
-    lastKeyP = currKeyP;
+    if (keyJustPressed(GLFW_KEY_P, lastKeyP)) m_photoMode = !m_photoMode;
 
     // Gestione tasto Fari (L):
     static bool lastKeyL = false;
-    bool currKeyL = (glfwGetKey(window, GLFW_KEY_L) == GLFW_PRESS);
-    if (currKeyL && !lastKeyL)
+    if (keyJustPressed(GLFW_KEY_L, lastKeyL)) m_player.setHeadlights(!m_player.headlightsActive());
+
+    // Gestione tasto Mute Audio (M):
+    static bool lastKeyM = false;
+    if (keyJustPressed(GLFW_KEY_M, lastKeyM))
     {
-        m_player.setHeadlights(!m_player.headlightsActive());
+        AudioEngine::instance().setMuted(!AudioEngine::instance().isMuted());
     }
-    lastKeyL = currKeyL;
+
+    // Gestione tasto Cambio Livrea Navicella (C): Cobalt -> Phoenix -> Void -> Matrix
+    static bool lastKeyC = false;
+    if (keyJustPressed(GLFW_KEY_C, lastKeyC))
+    {
+        static int s_liveryIdx = 0;
+        s_liveryIdx = (s_liveryIdx + 1) % 4;
+        if (s_liveryIdx == 0) m_player.applyPresetCobalt();
+        else if (s_liveryIdx == 1) m_player.applyPresetPhoenix();
+        else if (s_liveryIdx == 2) m_player.applyPresetVoid();
+        else m_player.applyPresetMatrix();
+        AudioEngine::instance().playPowerUp();
+    }
+
+    // Gestione tasto Slow-Motion / Bullet Time (T):
+    static bool lastKeyT = false;
+    if (keyJustPressed(GLFW_KEY_T, lastKeyT))
+    {
+        m_timeScale = (m_timeScale < 0.9f) ? 1.0f : 0.45f;
+    }
+
+    // Gestione tasto Wireframe rapido (G):
+    static bool lastKeyG = false;
+    if (keyJustPressed(GLFW_KEY_G, lastKeyG)) m_wireframe = !m_wireframe;
+
+    // Gestione tasto Riavvio Rapido (R):
+    static bool lastKeyR = false;
+    if (keyJustPressed(GLFW_KEY_R, lastKeyR))
+    {
+        restartGame();
+        return;
+    }
 
     // In Modalita' Fotografica o Pausa Impostazioni si sospende l'avanzamento fisico del mondo
     if (m_photoMode || m_isPaused)
