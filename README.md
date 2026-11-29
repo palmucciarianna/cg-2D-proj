@@ -1,4 +1,4 @@
-# Computer Graphics – Progetti di Laboratorio (UniBo A.A. 2025/2026)
+# Computer Graphics – Progetti di Laboratorio (UniBo A.A. 2026/2027)
 
 **Studente:** Arianna Palmucci  
 **Corso:** Computer Graphics – Università di Bologna (Prof.ssa Damiana Lazzaro)
