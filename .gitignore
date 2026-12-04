@@ -36,3 +36,6 @@ out/
 *.swp
 *.swo
 *~
+
+# Repository indipendente del progetto 3D
+proj-3D/
